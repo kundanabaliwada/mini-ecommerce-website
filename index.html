@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive mini ecommerce website with product search, filters, cart, and checkout summary.">
+  <title>StyleCart | Mini Ecommerce Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="#home">StyleCart</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#checkout">Checkout</a></li>
+      </ul>
+      <button class="wishlist-button" type="button" aria-label="Open wishlist">
+        <span>Wishlist</span>
+        <strong class="wishlist-count">0</strong>
+      </button>
+      <button class="cart-button" type="button" aria-label="Open cart">
+        <span>Cart</span>
+        <strong class="cart-count">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Fresh finds daily</p>
+        <h1>Shop smart essentials for everyday style.</h1>
+        <p class="hero-copy">
+          Discover handpicked fashion, gadgets, accessories, and home products in one simple mini ecommerce store.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn">Shop Collection</a>
+          <button class="btn btn-secondary cart-shortcut" type="button">View Cart</button>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-label="Featured ecommerce products">
+        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=900&q=80" alt="Clothing and accessories arranged in a modern store">
+        <div class="deal-card">
+          <span>Weekend Deal</span>
+          <strong>Up to 40% off</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" aria-label="Shopping benefits">
+      <article>
+        <strong>Fast Delivery</strong>
+        <span>Quick shipping on all orders above Rs. 999.</span>
+      </article>
+      <article>
+        <strong>Easy Returns</strong>
+        <span>Simple 7-day return support on eligible products.</span>
+      </article>
+      <article>
+        <strong>Secure Checkout</strong>
+        <span>Clean checkout flow with instant order summary.</span>
+      </article>
+    </section>
+
+    <section class="products section" id="products">
+      <div class="section-heading">
+        <p class="eyebrow">Collection</p>
+        <h2>Popular Products</h2>
+      </div>
+
+      <div class="shop-toolbar" aria-label="Product filters">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search products">
+        </label>
+
+        <label>
+          <span>Category</span>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Home">Home</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Sort</span>
+          <select id="sortFilter">
+            <option value="featured">Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState">No products found. Try another search or category.</p>
+    </section>
+
+    <section class="offers section" id="offers">
+      <div class="offer-panel">
+        <div>
+          <p class="eyebrow">Limited Offer</p>
+          <h2>Save more on your first order.</h2>
+          <p>Use coupon code <strong>STYLE10</strong> at checkout and get 10% off orders above Rs. 1499.</p>
+        </div>
+        <a class="btn" href="#products">Browse Deals</a>
+      </div>
+    </section>
+
+    <section class="checkout section" id="checkout">
+      <div class="section-heading">
+        <p class="eyebrow">Checkout</p>
+        <h2>Complete Your Order</h2>
+      </div>
+
+      <div class="checkout-layout">
+        <form class="checkout-form" novalidate>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label for="address">Delivery Address</label>
+          <textarea id="address" name="address" rows="4" placeholder="House number, street, city" required></textarea>
+
+          <label for="payment">Payment Method</label>
+          <select id="payment" name="payment" required>
+            <option value="">Select payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+          </select>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <button type="submit">Place Order</button>
+        </form>
+
+        <aside class="order-summary" aria-label="Order summary">
+          <h3>Order Summary</h3>
+          <div class="summary-items" id="summaryItems"></div>
+          <label class="coupon-field" for="couponCode">
+            <span>Coupon Code</span>
+            <div>
+              <input id="couponCode" type="text" placeholder="STYLE10">
+              <button id="applyCoupon" type="button">Apply</button>
+            </div>
+          </label>
+          <p class="coupon-status" id="couponStatus" role="status" aria-live="polite"></p>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong id="summarySubtotal">Rs. 0</strong>
+          </div>
+          <div class="summary-line">
+            <span>Discount</span>
+            <strong id="summaryDiscount">Rs. 0</strong>
+          </div>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <strong id="summaryDelivery">Rs. 0</strong>
+          </div>
+          <div class="summary-line total">
+            <span>Total</span>
+            <strong id="summaryTotal">Rs. 0</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <span class="eyebrow">Shopping Cart</span>
+          <h2>Your Items</h2>
+        </div>
+        <button class="icon-button close-cart" type="button" aria-label="Close cart">X</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-footer">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">Rs. 0</strong>
+        </div>
+        <button class="btn checkout-link" type="button">Go to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="wishlist-drawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <span class="eyebrow">Saved Items</span>
+          <h2>Your Wishlist</h2>
+        </div>
+        <button class="icon-button close-wishlist" type="button" aria-label="Close wishlist">X</button>
+      </div>
+
+      <div class="cart-items" id="wishlistItems"></div>
+    </div>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 StyleCart. Mini Ecommerce Website Project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
